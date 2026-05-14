@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment - Bag Bazaar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <header>
+    <nav class="nav-container">
+      <a href="index.html" class="logo">Bag Bazaar</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+  </header>
+
+  <section class="section">
+    <div class="payment-container" style="max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;">
+      
+      <!-- Order Summary -->
+      <div class="order-summary cart-total">
+        <h3>Order Summary</h3>
+        <div class="cart-list" style="max-height: 400px; overflow-y: auto;"></div>
+        <div style="border-top: 2px solid #e9ecef; padding-top: 1rem; margin-top: 1rem;">
+          <div style="display: flex; justify-content: space-between; font-size: 1.3rem; font-weight: bold;">
+            <span>Total:</span>
+            <span class="total-price">₹0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Form -->
+      <div>
+        <h3>Billing Details</h3>
+        <form id="paymentForm" class="payment-form">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="name" required>
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" id="phone" required>
+          </div>
+          <div class="form-group">
+            <label>Address</label>
+            <textarea id="address" rows="3" required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Payment Method</label>
+            <select id="paymentMethod" required>
+              <option value="">Select Method</option>
+              <option value="upi">UPI</option>
+              <option value="card">Credit/Debit Card</option>
+              <option value="cod">Cash on Delivery</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; padding:15px; font-size:1.2rem;">Confirm Order & Pay</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Success Modal (hidden) -->
+  <div id="successModal" class="success" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:2000; max-width:400px;">
+    <h3>✅ Order Placed Successfully!</h3>
+    <p>Your order has been confirmed. We'll contact you soon.</p>
+    <p>Order ID: #BB<span>${Math.floor(Math.random()*10000)}</span></p>
+    <button class="btn btn-primary" onclick="window.location.href='index.html'">Continue Shopping</button>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <h3>Bag Bazaar</h3>
+      <p>Your trusted destination for premium bags.</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <p>&copy; 2024 Bag Bazaar. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Render summary
+    renderCart();
+    document.querySelector('.total-price').textContent = `₹${BagUtils.getCartTotal().toLocaleString()}`;
+    
+    // Form submit
+    document.getElementById('paymentForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      BagUtils.saveCart([]); // Clear cart
+      updateCartCount();
+      document.getElementById('successModal').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

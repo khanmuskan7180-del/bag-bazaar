@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Bag Bazaar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <header>
+    <nav class="nav-container">
+      <a href="index.html" class="logo">Bag Bazaar</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cart.html"><i class="fas fa-shopping-cart"></i><span class="cart-badge">0</span></a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+  </header>
+
+  <section class="section" style="max-width: 500px; margin: 100px auto;">
+    <div style="background: white; padding: 3rem; border-radius: var(--border-radius); box-shadow: var(--shadow);">
+      <h2 style="text-align: center; margin-bottom: 2rem;">Login / Sign Up</h2>
+      
+      <form id="authForm">
+        <div class="form-group">
+          <label>Username / Email</label>
+          <input type="text" id="username" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="password" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; padding: 15px;">Login</button>
+      </form>
+
+      <div style="text-align: center; margin-top: 1.5rem;">
+        <p>New customer? <a href="#" onclick="switchMode()">Create Account</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <h3>Bag Bazaar</h3>
+      <p>Your trusted destination for premium bags.</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <p>&copy; 2024 Bag Bazaar. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/utils.js"></script>
+  <script>
+    let isLogin = true;
+    
+    function switchMode() {
+      isLogin = !isLogin;
+      const btn = document.querySelector('button[type=submit]');
+      btn.textContent = isLogin ? 'Login' : 'Create Account';
+    }
+    
+    document.getElementById('authForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      BagUtils.login(username, password);
+      alert(`Welcome ${username}!`);
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

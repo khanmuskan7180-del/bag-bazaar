@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bag Bazaar - Premium Bags Collection</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <header>
+    <nav class="nav-container">
+      <a href="index.html" class="logo">Bag Bazaar</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cart.html"><i class="fas fa-shopping-cart"></i><span class="cart-badge" id="cartCount">0</span></a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Discover Premium Bags Collection</h1>
+      <p>Quality bags for every occasion - Travel, Work, School & Fashion</p>
+      <a href="shop.html" class="cta-btn">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="section">
+    <h2 class="section-title">Featured Products</h2>
+    <div class="featured-products">
+      <div class="product-grid"></div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section" style="background: #f8f9fa;">
+    <h2 class="section-title">Shop by Category</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; text-align: center;">
+      <div class="product-card" onclick="window.location.href='shop.html?cat=Travel Bags'">
+        <i class="fas fa-suitcase" style="font-size: 4rem; color: var(--primary-gold); margin: 1rem;"></i>
+        <h3>Travel Bags</h3>
+      </div>
+      <div class="product-card" onclick="window.location.href='shop.html?cat=School Bags'">
+        <i class="fas fa-backpack" style="font-size: 4rem; color: var(--primary-gold); margin: 1rem;"></i>
+        <h3>School Bags</h3>
+      </div>
+      <div class="product-card" onclick="window.location.href='shop.html?cat=Handbags'">
+        <i class="fas fa-handbag" style="font-size: 4rem; color: var(--primary-gold); margin: 1rem;"></i>
+        <h3>Handbags</h3>
+      </div>
+      <div class="product-card" onclick="window.location.href='shop.html?cat=Laptop Bags'">
+        <i class="fas fa-laptop" style="font-size: 4rem; color: var(--primary-gold); margin: 1rem;"></i>
+        <h3>Laptop Bags</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offers -->
+  <section class="section">
+    <h2 class="section-title">Special Offers</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+      <div class="product-card" style="text-align: center; padding: 2rem;">
+        <h3>20% Off Travel Bags</h3>
+        <p>Limited time offer on all travel collection</p>
+        <a href="shop.html?cat=Travel Bags" class="btn btn-primary">Shop Travel</a>
+      </div>
+      <div class="product-card" style="text-align: center; padding: 2rem;">
+        <h3>Free Shipping</h3>
+        <p>Orders above ₹1999 qualify for free delivery</p>
+      </div>
+      <div class="product-card" style="text-align: center; padding: 2rem;">
+        <h3>Buy 2 Get 1 Free</h3>
+        <p>On selected school bags</p>
+        <a href="shop.html?cat=School Bags" class="btn btn-primary">Shop School</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <h3>Bag Bazaar</h3>
+      <p>Your trusted destination for premium bags.</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <p>&copy; 2024 Bag Bazaar. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
